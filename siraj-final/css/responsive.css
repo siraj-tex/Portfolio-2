@@ -1,0 +1,88 @@
+/* ================================================
+   SIRAJ PORTFOLIO — responsive.css
+   Breakpoints: 1200 | 992 | 768 | 480 | 360
+   ================================================ */
+
+/* ── Large desktop ── */
+@media (max-width: 1200px) {
+  .hero-name { font-size: clamp(2.6rem,5.5vw,5rem); }
+  .hero-grid  { gap: 2.5rem; }
+}
+
+/* ── Tablet landscape / hamburger ── */
+@media (max-width: 992px) {
+  .hamburger { display: flex; }
+
+  .nav-links {
+    position: fixed; top: 0; right: 0; z-index: 250;
+    height: 100vh; width: min(280px,80vw);
+    background: rgba(6,1,10,0.98); border-left: 1px solid var(--border);
+    flex-direction: column; justify-content: center; align-items: flex-start;
+    gap: 2.2rem; padding: 3rem 2.5rem;
+    transform: translateX(110%); transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+    backdrop-filter: blur(20px);
+  }
+  .nav-links.open { transform: translateX(0); }
+  .nav-links a { font-size: 1rem; letter-spacing: 3px; }
+  .nav-overlay { display: block; }
+
+  .hero-grid       { grid-template-columns: 1fr; text-align: center; }
+  .hero-left       { order: 2; }
+  .madara-frame    { order: 1; margin-bottom: 0.5rem; }
+  .hero-label      { justify-content: center; }
+  .hero-label::before { display: none; }
+  .hero-desc       { margin: 0 auto; }
+  .hero-cta        { justify-content: center; }
+
+  .about-layout    { grid-template-columns: 1fr; gap: 2.5rem; }
+  .seal-wrap       { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+  section          { padding: 5.5rem 5vw 4rem; }
+}
+
+/* ── Tablet portrait ── */
+@media (max-width: 768px) {
+  html { font-size: 15px; }
+  #hero { padding-bottom: 4rem; }
+  .hero-kanji { font-size: clamp(3rem,10vw,6rem); grid-template-columns: repeat(4,1fr); }
+  .hero-kanji span:nth-child(n+9) { display: none; }
+  .hero-name  { font-size: clamp(2.2rem,9vw,3.5rem); }
+  .crow       { grid-template-columns: 1fr; }
+  .proj-grid  { grid-template-columns: 1fr; }
+  footer      { flex-direction: column; text-align: center; }
+  .kanji-ft   { display: none; }
+  .back-to-top { bottom: 1.2rem; right: 1.2rem; }
+}
+
+/* ── Mobile ── */
+@media (max-width: 480px) {
+  html { font-size: 14px; }
+  .hero-name  { font-size: clamp(2rem,11vw,3rem); }
+  .hero-cta   { flex-direction: column; align-items: center; }
+  .btn-red, .btn-ghost { width: 100%; text-align: center; }
+  .skills-grid { grid-template-columns: 1fr; }
+  .about-layout { gap: 2rem; }
+  .seal-wrap { flex-direction: column; align-items: center; }
+  .clan-seal { width: 145px; height: 145px; }
+  .stat-grid { width: 100%; }
+  .social-btn { flex: 1 1 calc(50% - 0.4rem); justify-content: center; min-width: 110px; }
+  .form-footer { flex-direction: column; align-items: flex-start; gap: 0.8rem; }
+  .form-footer .btn-red { width: 100%; text-align: center; }
+}
+
+/* ── Small mobile ── */
+@media (max-width: 360px) {
+  html { font-size: 13px; }
+  .hero-name { font-size: clamp(1.8rem,12vw,2.5rem); }
+  .hero-kanji { font-size: 2.5rem; grid-template-columns: repeat(3,1fr); }
+  .hero-kanji span:nth-child(n+7) { display: none; }
+  .nav-links  { width: 92vw; }
+  .social-btn { flex: 1 1 100%; }
+  section     { padding: 4rem 4vw 3rem; }
+}
+
+/* ── Landscape phones ── */
+@media (max-height: 500px) and (orientation: landscape) {
+  #hero { min-height: auto; padding-bottom: 3rem; }
+  .madara-frame { display: none; }
+  .hero-grid { grid-template-columns: 1fr; }
+}
